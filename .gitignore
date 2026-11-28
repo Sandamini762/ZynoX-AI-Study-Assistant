@@ -1,5 +1,3 @@
-# Ignore the environment file while connectong to git hub to keep API keys safe and private
+# Keep API key file and Python cache files private from GitHub
 .env
-
-# Ignore temporary Python cache files created when running code
 __pycache__/

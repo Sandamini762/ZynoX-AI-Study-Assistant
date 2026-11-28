@@ -1,15 +1,6 @@
-# External Python libraries required to run ZynoX AI Study Assistant
-
-# Framework for building the web user interface
 streamlit
-
-# Official Google SDK(Software Development Kit) for connecting to Gemini AI models
 google-genai
-
-# Library for reading and extracting text from PDF(.pdf), Word(.docx), and PowerPoint(.pptx) lecture notes
 pypdf
 python-docx
 python-pptx
-
-# Tool for loading secret API keys safely from the .env file
 python-dotenv
