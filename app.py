@@ -10,7 +10,7 @@ st.set_page_config(
 
 # Left sidebar for uploading study files
 with st.sidebar:
-    st.title("ZynoX AI")
+    st.title(":material/auto_awesome: ZynoX AI")
     st.caption("Academic Edition for IT Undergraduates")
     st.divider()
 
@@ -41,11 +41,16 @@ with st.sidebar:
         st.session_state.messages = []
         st.rerun()
 
+    # Sidebar footer
+    st.container(height=180, border=False)
+    st.caption("ZynoX Academic System v1.0")
+
 
 # Main page title and description
-st.subheader("ZynoX - Interactive IT Tutor")
+st.markdown("**ZynoX - Interactive IT Tutor**")
 st.divider()
-st.title("Hey there! How can ZynoX help you today?")
+st.caption("A LITTLE CLARITY. A LOT OF POSSIBILITY.")
+st.title(":material/auto_awesome: Hey there! How can ZynoX help you today?")
 st.caption("Your AI-Powered Study Assistant for IT Modules.")
 
 # Keep chat history in session
@@ -86,4 +91,14 @@ First, check if the answer to the student's question is in the provided Lecture 
 
     st.session_state.messages.append({"role": "assistant", "content": ai_reply})
 
-    
+# Chat input footer
+st.markdown("""
+<style>
+    [data-testid="stChatInput"] { margin-bottom: 24px; }
+    .stElementContainer:has(.footer-marker) + .stElementContainer {
+        position: fixed; bottom: 6px; left: 0; width: 100%; text-align: center; z-index: 999; pointer-events: none;
+    }
+</style>
+<span class="footer-marker"></span>
+""", unsafe_allow_html=True)
+st.caption(":material/verified_user: Built for learning. Always verify important information with your course materials and lecturers.") 

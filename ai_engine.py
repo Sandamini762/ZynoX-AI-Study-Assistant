@@ -6,12 +6,19 @@ from pypdf import PdfReader
 import docx     
 from pptx import Presentation
 
-# Load API key from .env file
+# Load API key from .env file or Streamlit Cloud Secrets
 load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY")
 
 if not api_key:
-    raise ValueError("GEMINI_API_KEY is missing! Please add it to your .env file.")
+    try:
+        import streamlit as st
+        api_key = st.secrets.get("GEMINI_API_KEY")
+    except Exception:
+        pass
+
+if not api_key:
+    raise ValueError("GEMINI_API_KEY is missing! Please add it to your .env file or Streamlit Secrets.")
 
 model_name = "gemini-3.5-flash-lite"
 client = genai.Client(api_key=api_key)
